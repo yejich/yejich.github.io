@@ -37,19 +37,51 @@
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 60px 32px 80px;
     }
 
-    /* Section navigation */
+    /* Persistent header and section navigation */
+    :root {
+      --header-height: 80px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e7edf2;
+      box-shadow: 0 2px 10px rgba(35, 65, 85, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-name {
+      flex-shrink: 0;
+      color: #333;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     .contents-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 40px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #eee;
+      justify-content: flex-end;
+      min-width: 0;
+      gap: 8px;
+      margin-left: auto;
     }
 
     .contents-nav a {
@@ -90,7 +122,7 @@
     }
 
     [id] {
-      scroll-margin-top: 24px;
+      scroll-margin-top: calc(var(--header-height) + 24px);
     }
 
     /* ── Profile ── */
@@ -288,6 +320,22 @@
 
     /* 반응형 */
     @media (max-width: 600px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 20px;
+      }
+
+      .contents-nav {
+        flex-basis: 100%;
+        gap: 6px;
+      }
+
+      .contents-nav a {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
       .profile {
         flex-direction: column;
       }
@@ -314,8 +362,9 @@
 </head>
 
 <body>
-  <div class="container">
-
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="#about">Yeji Choi</a>
     <nav class="contents-nav" aria-label="Page sections">
       <a href="#about"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>About</span></a>
       <a href="#publications"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8M8 16h8"/></svg><span>Publications</span></a>
@@ -324,7 +373,10 @@
       <a href="#activities"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v7M8 21h8M9 19h6"/></svg><span>Academic Activities</span></a>
       <a href="#education"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/></svg><span>Education</span></a>
     </nav>
+    </div>
+  </header>
 
+  <div class="container">
     <!-- ── Profile ── -->
     <div class="profile" id="about" tabindex="-1">
       <div class="profile-photo">
@@ -878,6 +930,15 @@
     </footer> -->
 
   </div>
+  <script>
+    // Wrapped navigation can change height with viewport size and font loading.
+    const header = document.querySelector('.site-header');
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  </script>
 </body>
 
 </html>
