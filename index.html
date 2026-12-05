@@ -189,14 +189,6 @@
       cursor: pointer;
     }
 
-    details summary::before {
-      content: "▸ Abstract";
-    }
-
-    details[open] summary::before {
-      content: "▾ Abstract";
-    }
-
     details p {
       font-size: 14px;
       color: #555;
@@ -317,11 +309,16 @@
     <!-- ── Publications ── -->
     <div class="section-title">Publications</div>
 
-    <!-- Research under review -->
-    <div class="subsection-title">Under Review</div>
+    <!-- 2026 -->
+    <div class="subsection-title">2026</div>
 
     <!-- DiFF3R -->
     <div class="pub" id="diff3r">
+      <div class="pub-thumb">
+        <a href="images/DiFF3R.png" aria-label="View the DiFF3R overview image">
+          <img src="images/DiFF3R.png" alt="DiFF3R completes occluded static scene geometry across views, avoiding distractor artifacts and reconstruction holes" loading="lazy">
+        </a>
+      </div>
       <div class="pub-info">
         <div class="pub-title">
           DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion
@@ -336,11 +333,20 @@
           <sup>1</sup>KAIST &nbsp; <sup>2</sup>Samsung &nbsp; <sup>3</sup>POSTECH
         </div>
         <div class="pub-venue"><em>Under review</em></div>
+        <details>
+          <summary>Abstract</summary>
+          <p>
+            DiFF3R recovers static scenes from multi-view images containing transient distractors
+            by completing corrupted features in the representation space of a 3D foundation model.
+            A flow-matching model retrieves occluded content from other views without requiring
+            distractor masks at inference. Novel-view synthesis and a distractor-aware supervised
+            contrastive loss support cross-view completion, while token-wise adaptive inference
+            enables efficient sampling. The paired clean-distractor dataset, Distract3D, teaches
+            the model to distinguish transient distractors from static objects through cross-view consistency.
+          </p>
+        </details>
       </div>
     </div>
-
-    <!-- Preprints -->
-    <div class="subsection-title">Preprints</div>
 
     <!-- GeoFace 2026 -->
     <div class="pub" id="geoface">
@@ -363,8 +369,36 @@
           <a href="https://github.com/cvlab-kaist/GeoFace">Code</a>
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>A dual-stream diffusion framework that jointly generates multi-view face images and a canonical UV position map from a single image, using geometry-guided attention alignment to improve consistency across viewpoints.</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- GARD 2026 -->
+    <div class="pub" id="gard">
+      <div class="pub-thumb">
+        <a href="https://cvlab-kaist.github.io/GARD/"><img src="images/GARD.jpg" alt="GARD research overview" loading="lazy"></a>
+      </div>
+      <div class="pub-info">
+        <div class="pub-title">
+          <a href="https://neurips.cc/virtual/2026/poster/153365">Geometry-Aware Representation Denoising for Multi-view Image Restoration and 3D Reconstruction</a>
+        </div>
+        <div class="pub-authors">
+          Jin Hyeon Kim, Jaeeun Lee, Claire Kim, Kyoungjin Oh, Paul H Cho, Jaewon Min, <strong>Yeji Choi</strong>, Jihye Park, Hyunhee Park, Park M Kyu, Hyungju Chun, Seungryong Kim
+        </div>
+        <div class="pub-venue">
+          <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026
+        </div>
+        <div class="pub-links">
+          <a href="https://neurips.cc/virtual/2026/poster/153365">Conference</a> /
+          <a href="https://arxiv.org/abs/2605.26230">arXiv</a> /
+          <a href="https://cvlab-kaist.github.io/GARD/">Project Page</a> /
+          <a href="https://github.com/cvlab-kaist/GARD">Code</a>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <p>Diffusion-based denoising in the geometry-aware feature space of a feed-forward 3D reconstruction model, jointly recovering scene geometry and RGB images from degraded multi-view observations.</p>
         </details>
       </div>
     </div>
@@ -390,66 +424,8 @@
           <a href="https://github.com/cvlab-kaist/DA-Flow">Code</a>
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>An optical flow framework that combines temporally-aware diffusion features with convolutional features to estimate dense correspondences in videos degraded by blur, noise, and compression.</p>
-        </details>
-      </div>
-    </div>
-
-    <!-- UniT 2025 -->
-    <div class="pub" id="unit">
-      <div class="pub-thumb">
-        <a href="https://cvlab-kaist.github.io/UniT/"><img src="images/UniT.png" alt="UniT research overview" loading="lazy"></a>
-      </div>
-      <div class="pub-info">
-        <div class="pub-title">
-          <a href="https://arxiv.org/abs/2512.08922">Unified Diffusion Transformer for High-fidelity Text-Aware Image Restoration</a>
-        </div>
-        <div class="pub-authors">
-          Jin Hyeon Kim, Paul Hyunbin Cho, Claire Kim, Jaewon Min, Jaeeun Lee, Jihye Park, <strong>Yeji Choi</strong>, Seungryong Kim
-        </div>
-        <div class="pub-venue">
-          <em>arXiv preprint</em>, 2025
-        </div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2512.08922">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/UniT/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/UniT">Code</a>
-        </div>
-        <details>
-          <summary></summary>
-          <p>A text-aware image restoration framework that combines a Diffusion Transformer, a vision-language model, and a text spotting module to recover degraded text while reducing text hallucinations.</p>
-        </details>
-      </div>
-    </div>
-
-    <!-- International Conference -->
-    <div class="subsection-title">International Conference</div>
-
-    <!-- GARD 2026 -->
-    <div class="pub" id="gard">
-      <div class="pub-thumb">
-        <a href="https://cvlab-kaist.github.io/GARD/"><img src="images/GARD.jpg" alt="GARD research overview" loading="lazy"></a>
-      </div>
-      <div class="pub-info">
-        <div class="pub-title">
-          <a href="https://neurips.cc/virtual/2026/poster/153365">Geometry-Aware Representation Denoising for Multi-view Image Restoration and 3D Reconstruction</a>
-        </div>
-        <div class="pub-authors">
-          Jin Hyeon Kim, Jaeeun Lee, Claire Kim, Kyoungjin Oh, Paul H Cho, Jaewon Min, <strong>Yeji Choi</strong>, Jihye Park, Hyunhee Park, Park M Kyu, Hyungju Chun, Seungryong Kim
-        </div>
-        <div class="pub-venue">
-          <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026
-        </div>
-        <div class="pub-links">
-          <a href="https://neurips.cc/virtual/2026/poster/153365">Conference</a> /
-          <a href="https://arxiv.org/abs/2605.26230">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/GARD/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/GARD">Code</a>
-        </div>
-        <details>
-          <summary></summary>
-          <p>Diffusion-based denoising in the geometry-aware feature space of a feed-forward 3D reconstruction model, jointly recovering scene geometry and RGB images from degraded multi-view observations.</p>
         </details>
       </div>
     </div>
@@ -478,7 +454,7 @@
           <a href="https://github.com/cvlab-kaist/APPLE">Code</a>
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>
             A diffusion-based teacher-student framework that generates attribute-preserving
             pseudo-labels for face swapping, enabling high-fidelity identity transfer
@@ -488,87 +464,35 @@
       </div>
     </div>
 
-    <!-- AAAI 2025 -->
-    <div class="pub">
+    <!-- 2025 -->
+    <div class="subsection-title">2025</div>
+
+    <!-- UniT 2025 -->
+    <div class="pub" id="unit">
       <div class="pub-thumb">
-        <img src="images/NLA.PNG" alt="NLA">
+        <a href="https://cvlab-kaist.github.io/UniT/"><img src="images/UniT.png" alt="UniT research overview" loading="lazy"></a>
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          Navigating Label Ambiguity for Facial Expression Recognition in the Wild
+          <a href="https://arxiv.org/abs/2512.08922">Unified Diffusion Transformer for High-fidelity Text-Aware Image Restoration</a>
         </div>
         <div class="pub-authors">
-          JunGyu Lee*, <strong>Yeji Choi*</strong>, Haksub Kim, Ig-Jae Kim, Gi Pyo Nam
-          &nbsp;<span style="font-size:12px;color:#888">(*equal contribution)</span>
+          Jin Hyeon Kim, Paul Hyunbin Cho, Claire Kim, Jaewon Min, Jaeeun Lee, Jihye Park, <strong>Yeji Choi</strong>, Seungryong Kim
         </div>
         <div class="pub-venue">
-          <em>Association for the Advancement of Artificial Intelligence</em>
-          <span class="pub-badge">(AAAI 2025)</span>
+          <em>arXiv preprint</em>, 2025
+        </div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2512.08922">arXiv</a> /
+          <a href="https://cvlab-kaist.github.io/UniT/">Project Page</a> /
+          <a href="https://github.com/cvlab-kaist/UniT">Code</a>
         </div>
         <details>
-          <summary></summary>
-          <p>
-            We address label ambiguity in facial expression recognition for in-the-wild scenarios,
-            proposing a method that handles the inherent subjectivity and ambiguity in emotion labels.
-          </p>
+          <summary>Abstract</summary>
+          <p>A text-aware image restoration framework that combines a Diffusion Transformer, a vision-language model, and a text spotting module to recover degraded text while reducing text hallucinations.</p>
         </details>
       </div>
     </div>
-
-    <!-- ICIP 2023 -->
-    <div class="pub">
-      <div class="pub-thumb">
-        <img src="images/ICIP.png" alt="ICIP">
-      </div>
-      <div class="pub-info">
-        <div class="pub-title">
-          Face Photo-Sketch Synthesis via Domain-Invariant Feature Embedding
-        </div>
-        <div class="pub-authors">
-          <strong>Yeji Choi</strong>, Kwanghoon Sohn, Ig-Jae Kim
-        </div>
-        <div class="pub-venue">
-          <em>IEEE International Conference on Image Processing</em>
-          <span class="pub-badge">(ICIP 2023)</span>
-        </div>
-        <details>
-          <summary></summary>
-          <p>
-            A domain-invariant feature embedding approach for robust face photo-sketch synthesis
-            that bridges the large domain gap between photo and sketch modalities.
-          </p>
-        </details>
-      </div>
-    </div>
-
-    <!-- BigComp 2020 -->
-    <div class="pub">
-      <div class="pub-thumb">
-        <img src="images/GAN.png" alt="GAN">
-      </div>
-      <div class="pub-info">
-        <div class="pub-title">
-          GAN-based Anomaly Detection and Localization of Multivariate Time Series Data for Power Plant
-        </div>
-        <div class="pub-authors">
-          <strong>Yeji Choi</strong>, Hyunki Lim, Heeseung Choi, Ig-Jae Kim
-        </div>
-        <div class="pub-venue">
-          <em>IEEE International Conference on Big Data and Smart Computing</em>
-          <span class="pub-badge">(BigComp 2020)</span>
-        </div>
-        <details>
-          <summary></summary>
-          <p>
-            A GAN-based approach for detecting and localizing anomalies in multivariate
-            time series data collected from power plant systems.
-          </p>
-        </details>
-      </div>
-    </div>
-
-    <!-- International Journal -->
-    <div class="subsection-title">International Journal</div>
 
     <!-- HiTS IEEE Access 2025 -->
     <div class="pub">
@@ -586,7 +510,7 @@
           <em>IEEE Access</em>, 2025
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>
             A hierarchical text-guided stylization method for face sketch-to-photo synthesis,
             leveraging text prompts to control style at multiple levels of abstraction.
@@ -611,7 +535,7 @@
           <em>IEEE Access</em>, 2025
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>
             A dual transformer architecture with latent amplification for robust anomaly detection
             and localization in multivariate time series data.
@@ -619,6 +543,65 @@
         </details>
       </div>
     </div>
+
+    <!-- AAAI 2025 -->
+    <div class="pub">
+      <div class="pub-thumb">
+        <img src="images/NLA.PNG" alt="NLA">
+      </div>
+      <div class="pub-info">
+        <div class="pub-title">
+          Navigating Label Ambiguity for Facial Expression Recognition in the Wild
+        </div>
+        <div class="pub-authors">
+          JunGyu Lee*, <strong>Yeji Choi*</strong>, Haksub Kim, Ig-Jae Kim, Gi Pyo Nam
+          &nbsp;<span style="font-size:12px;color:#888">(*equal contribution)</span>
+        </div>
+        <div class="pub-venue">
+          <em>Association for the Advancement of Artificial Intelligence</em>
+          <span class="pub-badge">(AAAI 2025)</span>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <p>
+            We address label ambiguity in facial expression recognition for in-the-wild scenarios,
+            proposing a method that handles the inherent subjectivity and ambiguity in emotion labels.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="subsection-title">2023</div>
+
+    <!-- ICIP 2023 -->
+    <div class="pub">
+      <div class="pub-thumb">
+        <img src="images/ICIP.png" alt="ICIP">
+      </div>
+      <div class="pub-info">
+        <div class="pub-title">
+          Face Photo-Sketch Synthesis via Domain-Invariant Feature Embedding
+        </div>
+        <div class="pub-authors">
+          <strong>Yeji Choi</strong>, Kwanghoon Sohn, Ig-Jae Kim
+        </div>
+        <div class="pub-venue">
+          <em>IEEE International Conference on Image Processing</em>
+          <span class="pub-badge">(ICIP 2023)</span>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <p>
+            A domain-invariant feature embedding approach for robust face photo-sketch synthesis
+            that bridges the large domain gap between photo and sketch modalities.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="subsection-title">2021</div>
 
     <!-- K-FACE 2021 -->
     <div class="pub">
@@ -643,7 +626,7 @@
           <a href="https://arxiv.org/abs/2103.02211">arXiv</a>
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>
             A large-scale face database collected under diverse unconstrained environments,
             designed to support AI-based face recognition research.
@@ -651,6 +634,9 @@
         </details>
       </div>
     </div>
+
+    <!-- 2020 -->
+    <div class="subsection-title">2020</div>
 
     <!-- Pattern Recognition Letters 2020 -->
     <div class="pub">
@@ -668,10 +654,36 @@
           <em>Pattern Recognition Letters</em>, 138: 60–67, 2020
         </div>
         <details>
-          <summary></summary>
+          <summary>Abstract</summary>
           <p>
             A memetic algorithm combining evolutionary search and local optimization
             for efficient segmentation of multivariate time-series data.
+          </p>
+        </details>
+      </div>
+    </div>
+
+    <!-- BigComp 2020 -->
+    <div class="pub">
+      <div class="pub-thumb">
+        <img src="images/GAN.png" alt="GAN">
+      </div>
+      <div class="pub-info">
+        <div class="pub-title">
+          GAN-based Anomaly Detection and Localization of Multivariate Time Series Data for Power Plant
+        </div>
+        <div class="pub-authors">
+          <strong>Yeji Choi</strong>, Hyunki Lim, Heeseung Choi, Ig-Jae Kim
+        </div>
+        <div class="pub-venue">
+          <em>IEEE International Conference on Big Data and Smart Computing</em>
+          <span class="pub-badge">(BigComp 2020)</span>
+        </div>
+        <details>
+          <summary>Abstract</summary>
+          <p>
+            A GAN-based approach for detecting and localizing anomalies in multivariate
+            time series data collected from power plant systems.
           </p>
         </details>
       </div>
