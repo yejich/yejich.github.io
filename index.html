@@ -103,7 +103,7 @@
       color: #2a7db0;
     }
 
-    a:focus-visible, summary:focus-visible {
+    a:focus-visible {
       outline: 2px solid #2a7db0;
       outline-offset: 4px;
     }
@@ -232,15 +232,6 @@
       line-height: 1.5;
     }
 
-    .pub-title a {
-      color: #444;
-      text-decoration: underline;
-    }
-
-    .pub-title a:hover {
-      color: #000;
-    }
-
     .pub-authors {
       font-size: 14.5px;
       color: #555;
@@ -261,23 +252,61 @@
     }
 
     .pub-links {
-      font-size: 14px;
-      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    /* abstract */
-    details summary {
-      font-size: 14px;
-      color: #666;
-      cursor: pointer;
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 1px solid var(--link-border);
+      border-radius: 7px;
+      background: var(--link-bg);
+      color: var(--link-color);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
     }
 
-    details p {
-      font-size: 14px;
-      color: #555;
-      margin-top: 8px;
-      padding-left: 12px;
-      border-left: 3px solid #eee;
+    .pub-link:hover {
+      background: var(--link-border);
+      color: var(--link-color);
+    }
+
+    .pub-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .pub-link--paper {
+      --link-color: #315f8a;
+      --link-bg: #f1f6fb;
+      --link-border: #d3e2f0;
+    }
+
+    .pub-link--arxiv {
+      --link-color: #934c59;
+      --link-bg: #fcf3f4;
+      --link-border: #efd9de;
+    }
+
+    .pub-link--project {
+      --link-color: #326e64;
+      --link-bg: #f0f8f5;
+      --link-border: #cfe5dd;
+    }
+
+    .pub-link--code {
+      --link-color: #505966;
+      --link-bg: #f5f6f8;
+      --link-border: #dce0e6;
     }
 
     /* highlight */
@@ -320,6 +349,10 @@
 
     /* 반응형 */
     @media (max-width: 600px) {
+      .pub-link {
+        min-height: 44px;
+      }
+
       .header-inner {
         flex-wrap: wrap;
         gap: 8px;
@@ -445,18 +478,6 @@
           <sup>1</sup>KAIST &nbsp; <sup>2</sup>Samsung &nbsp; <sup>3</sup>POSTECH
         </div>
         <div class="pub-venue"><em>Under review</em></div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            DiFF3R recovers static scenes from multi-view images containing transient distractors
-            by completing corrupted features in the representation space of a 3D foundation model.
-            A flow-matching model retrieves occluded content from other views without requiring
-            distractor masks at inference. Novel-view synthesis and a distractor-aware supervised
-            contrastive loss support cross-view completion, while token-wise adaptive inference
-            enables efficient sampling. The paired clean-distractor dataset, Distract3D, teaches
-            the model to distinguish transient distractors from static objects through cross-view consistency.
-          </p>
-        </details>
       </div>
     </div>
 
@@ -467,7 +488,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/2606.27659">GeoFace: Consistent Multi-View Face Generation with Geometry-Constrained Diffusion</a>
+          GeoFace: Consistent Multi-View Face Generation with Geometry-Constrained Diffusion
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi</strong>, Jinhyeok Choi, Jaewon Min, Minkyung Kwon, Jin Hyeon Kim, Seungryong Kim
@@ -476,14 +497,10 @@
           <em>arXiv preprint</em>, 2026
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2606.27659">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/GeoFace/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/GeoFace">Code</a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2606.27659"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://cvlab-kaist.github.io/GeoFace/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/cvlab-kaist/GeoFace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>A dual-stream diffusion framework that jointly generates multi-view face images and a canonical UV position map from a single image, using geometry-guided attention alignment to improve consistency across viewpoints.</p>
-        </details>
       </div>
     </div>
 
@@ -494,7 +511,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://neurips.cc/virtual/2026/poster/153365">Geometry-Aware Representation Denoising for Multi-view Image Restoration and 3D Reconstruction</a>
+          Geometry-Aware Representation Denoising for Multi-view Image Restoration and 3D Reconstruction
         </div>
         <div class="pub-authors">
           Jin Hyeon Kim, Jaeeun Lee, Claire Kim, Kyoungjin Oh, Paul H Cho, Jaewon Min, <strong>Yeji Choi</strong>, Jihye Park, Hyunhee Park, Park M Kyu, Hyungju Chun, Seungryong Kim
@@ -503,15 +520,11 @@
           <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026
         </div>
         <div class="pub-links">
-          <a href="https://neurips.cc/virtual/2026/poster/153365">Conference</a> /
-          <a href="https://arxiv.org/abs/2605.26230">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/GARD/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/GARD">Code</a>
+          <a class="pub-link pub-link--paper" href="https://neurips.cc/virtual/2026/poster/153365"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2605.26230"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://cvlab-kaist.github.io/GARD/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/cvlab-kaist/GARD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>Diffusion-based denoising in the geometry-aware feature space of a feed-forward 3D reconstruction model, jointly recovering scene geometry and RGB images from degraded multi-view observations.</p>
-        </details>
       </div>
     </div>
 
@@ -522,7 +535,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/2603.23499">DA-Flow: Degradation-Aware Optical Flow Estimation with Diffusion Models</a>
+          DA-Flow: Degradation-Aware Optical Flow Estimation with Diffusion Models
         </div>
         <div class="pub-authors">
           Jaewon Min, Jaeeun Lee, <strong>Yeji Choi</strong>, Paul Hyunbin Cho, Jin Hyeon Kim, Tae-Young Lee, Jongsik Ahn, Hwayeong Lee, Seonghyun Park, Seungryong Kim
@@ -531,14 +544,10 @@
           <em>arXiv preprint</em>, 2026
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2603.23499">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/DA-Flow/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/DA-Flow">Code</a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2603.23499"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://cvlab-kaist.github.io/DA-Flow/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/cvlab-kaist/DA-Flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>An optical flow framework that combines temporally-aware diffusion features with convolutional features to estimate dense correspondences in videos degraded by blur, noise, and compression.</p>
-        </details>
       </div>
     </div>
 
@@ -549,7 +558,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/2601.15288">APPLE: Attribute-Preserving Pseudo-Labeling for Diffusion-Based Face Swapping</a>
+          APPLE: Attribute-Preserving Pseudo-Labeling for Diffusion-Based Face Swapping
         </div>
         <div class="pub-authors">
           Jiwon Kang*, <strong>Yeji Choi*</strong>, JoungBin Lee, Wooseok Jang, Jinhyeok Choi,
@@ -561,18 +570,11 @@
           <span class="pub-badge">(CVPR 2026)</span>
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2601.15288">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/APPLE/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/APPLE">Code</a>
+          <a class="pub-link pub-link--paper" href="https://openaccess.thecvf.com/content/CVPR2026/html/Kang_Attribute-Preserving_Pseudo-Labeling_for_Diffusion-Based_Face_Swapping_CVPR_2026_paper.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2601.15288"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://cvlab-kaist.github.io/APPLE/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/cvlab-kaist/APPLE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A diffusion-based teacher-student framework that generates attribute-preserving
-            pseudo-labels for face swapping, enabling high-fidelity identity transfer
-            while preserving target attributes such as pose, expression, and lighting.
-          </p>
-        </details>
       </div>
     </div>
 
@@ -586,7 +588,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/2512.08922">Unified Diffusion Transformer for High-fidelity Text-Aware Image Restoration</a>
+          Unified Diffusion Transformer for High-fidelity Text-Aware Image Restoration
         </div>
         <div class="pub-authors">
           Jin Hyeon Kim, Paul Hyunbin Cho, Claire Kim, Jaewon Min, Jaeeun Lee, Jihye Park, <strong>Yeji Choi</strong>, Seungryong Kim
@@ -595,14 +597,10 @@
           <em>arXiv preprint</em>, 2025
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2512.08922">arXiv</a> /
-          <a href="https://cvlab-kaist.github.io/UniT/">Project Page</a> /
-          <a href="https://github.com/cvlab-kaist/UniT">Code</a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2512.08922"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://cvlab-kaist.github.io/UniT/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/cvlab-kaist/UniT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>A text-aware image restoration framework that combines a Diffusion Transformer, a vision-language model, and a text spotting module to recover degraded text while reducing text hallucinations.</p>
-        </details>
       </div>
     </div>
 
@@ -613,7 +611,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1109/ACCESS.2025.3549102">HiTS: Hierarchical Text-Guided Stylization for Face Sketch-to-Photo Synthesis</a>
+          HiTS: Hierarchical Text-Guided Stylization for Face Sketch-to-Photo Synthesis
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi</strong>, Haksub Kim, Kwanghoon Sohn, Ig-Jae Kim
@@ -621,13 +619,9 @@
         <div class="pub-venue">
           <em>IEEE Access</em>, 2025
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A hierarchical text-guided stylization method for face sketch-to-photo synthesis,
-            leveraging text prompts to control style at multiple levels of abstraction.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1109/ACCESS.2025.3549102"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        </div>
       </div>
     </div>
 
@@ -638,7 +632,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1109/ACCESS.2025.3594473">Dual Transformers with Latent Amplification for Multivariate Time Series Anomaly Detection</a>
+          Dual Transformers with Latent Amplification for Multivariate Time Series Anomaly Detection
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi</strong>, Kwanghoon Sohn, Ig-Jae Kim
@@ -646,13 +640,9 @@
         <div class="pub-venue">
           <em>IEEE Access</em>, 2025
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A dual transformer architecture with latent amplification for robust anomaly detection
-            and localization in multivariate time series data.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1109/ACCESS.2025.3594473"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        </div>
       </div>
     </div>
 
@@ -663,7 +653,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1609/aaai.v39i4.32476">Navigating Label Ambiguity for Facial Expression Recognition in the Wild</a>
+          Navigating Label Ambiguity for Facial Expression Recognition in the Wild
         </div>
         <div class="pub-authors">
           JunGyu Lee*, <strong>Yeji Choi*</strong>, Haksub Kim, Ig-Jae Kim, Gi Pyo Nam
@@ -673,13 +663,12 @@
           <em>Association for the Advancement of Artificial Intelligence</em>
           <span class="pub-badge">(AAAI 2025)</span>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            We address label ambiguity in facial expression recognition for in-the-wild scenarios,
-            proposing a method that handles the inherent subjectivity and ambiguity in emotion labels.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1609/aaai.v39i4.32476"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2502.09993"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
+          <a class="pub-link pub-link--project" href="https://jungyu0413.github.io/NLA/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg><span>Project Page</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/jungyu0413/NLA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
+        </div>
       </div>
     </div>
 
@@ -693,7 +682,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1109/ICIP49359.2023.10222343">Face Photo-Sketch Synthesis via Domain-Invariant Feature Embedding</a>
+          Face Photo-Sketch Synthesis via Domain-Invariant Feature Embedding
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi</strong>, Kwanghoon Sohn, Ig-Jae Kim
@@ -702,13 +691,9 @@
           <em>IEEE International Conference on Image Processing</em>
           <span class="pub-badge">(ICIP 2023)</span>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A domain-invariant feature embedding approach for robust face photo-sketch synthesis
-            that bridges the large domain gap between photo and sketch modalities.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1109/ICIP49359.2023.10222343"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        </div>
       </div>
     </div>
 
@@ -722,9 +707,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://arxiv.org/abs/2103.02211">
-            K-FACE: A Large-Scale KIST Face Database in Consideration with Unconstrained Environments
-          </a>
+          K-FACE: A Large-Scale KIST Face Database in Consideration with Unconstrained Environments
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi*</strong>, Hyunjung Park*, Gi Pyo Nam, Haksub Kim,
@@ -735,15 +718,8 @@
           <em>arXiv preprint</em>, 2021
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2103.02211">arXiv</a>
+          <a class="pub-link pub-link--arxiv" href="https://arxiv.org/abs/2103.02211"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>arXiv</span></a>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A large-scale face database collected under diverse unconstrained environments,
-            designed to support AI-based face recognition research.
-          </p>
-        </details>
       </div>
     </div>
 
@@ -757,7 +733,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1016/j.patrec.2020.06.022">Memetic Algorithm for Multivariate Time-Series Segmentation</a>
+          Memetic Algorithm for Multivariate Time-Series Segmentation
         </div>
         <div class="pub-authors">
           Hyunki Lim, Heeseung Choi, <strong>Yeji Choi</strong>, Ig-Jae Kim
@@ -765,13 +741,10 @@
         <div class="pub-venue">
           <em>Pattern Recognition Letters</em>, 138: 60–67, 2020
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A memetic algorithm combining evolutionary search and local optimization
-            for efficient segmentation of multivariate time-series data.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1016/j.patrec.2020.06.022"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+          <a class="pub-link pub-link--code" href="https://github.com/hlim-kist/ma_mts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a>
+        </div>
       </div>
     </div>
 
@@ -782,7 +755,7 @@
       </div>
       <div class="pub-info">
         <div class="pub-title">
-          <a href="https://doi.org/10.1109/BigComp48618.2020.00-97">GAN-based Anomaly Detection and Localization of Multivariate Time Series Data for Power Plant</a>
+          GAN-based Anomaly Detection and Localization of Multivariate Time Series Data for Power Plant
         </div>
         <div class="pub-authors">
           <strong>Yeji Choi</strong>, Hyunki Lim, Heeseung Choi, Ig-Jae Kim
@@ -791,13 +764,9 @@
           <em>IEEE International Conference on Big Data and Smart Computing</em>
           <span class="pub-badge">(BigComp 2020)</span>
         </div>
-        <details>
-          <summary>Abstract</summary>
-          <p>
-            A GAN-based approach for detecting and localizing anomalies in multivariate
-            time series data collected from power plant systems.
-          </p>
-        </details>
+        <div class="pub-links">
+          <a class="pub-link pub-link--paper" href="https://doi.org/10.1109/BigComp48618.2020.00-97"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        </div>
       </div>
     </div>
 
