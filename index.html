@@ -42,6 +42,57 @@
       padding: 60px 32px 80px;
     }
 
+    /* Section navigation */
+    .contents-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .contents-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f4f8fb;
+      color: #42657d;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .contents-nav a:hover {
+      background: #e7f1f8;
+      color: #2a7db0;
+    }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid #2a7db0;
+      outline-offset: 4px;
+    }
+
+    .section-icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      vertical-align: -0.12em;
+    }
+
+    .section-title .section-icon {
+      margin-right: 8px;
+      color: #5985a1;
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
+
     /* ── Profile ── */
     .profile {
       display: flex;
@@ -265,8 +316,17 @@
 <body>
   <div class="container">
 
+    <nav class="contents-nav" aria-label="Page sections">
+      <a href="#about"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>About</span></a>
+      <a href="#publications"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8M8 16h8"/></svg><span>Publications</span></a>
+      <a href="#patents"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><span>Patent</span></a>
+      <a href="#talks"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span>Invited Talks</span></a>
+      <a href="#activities"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v7M8 21h8M9 19h6"/></svg><span>Academic Activities</span></a>
+      <a href="#education"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/></svg><span>Education</span></a>
+    </nav>
+
     <!-- ── Profile ── -->
-    <div class="profile">
+    <div class="profile" id="about" tabindex="-1">
       <div class="profile-photo">
         <!-- 본인 사진으로 교체하세요: images/profile.jpg -->
         <img src="images/yejichoi_crop.jpg" alt="Yeji Choi">
@@ -307,7 +367,7 @@
     </div>
 
     <!-- ── Publications ── -->
-    <div class="section-title">Publications</div>
+    <h2 class="section-title" id="publications" tabindex="-1"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8M8 16h8"/></svg>Publications</h2>
 
     <!-- 2026 -->
     <div class="subsection-title">2026</div>
@@ -690,7 +750,7 @@
     </div>
 
     <!-- ── Patent ── -->
-    <div class="section-title">Patent</div>
+    <h2 class="section-title" id="patents" tabindex="-1"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg>Patent</h2>
 
     <div class="pub">
       <!-- <div class="pub-thumb">
@@ -729,7 +789,7 @@
     </div>
 
     <!-- ── Invited Talks ── -->
-    <div class="section-title">Invited Talks</div>
+    <h2 class="section-title" id="talks" tabindex="-1"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>Invited Talks</h2>
     
     <div class="misc-grid">
       <div class="misc-label">2026.06</div>
@@ -754,7 +814,7 @@
     </div>
 
     <!-- ── Misc ── -->
-    <div class="section-title">Academic Activities</div>
+    <h2 class="section-title" id="activities" tabindex="-1"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v7M8 21h8M9 19h6"/></svg>Academic Activities</h2>
 
     <div class="misc-grid">
       <div class="misc-label">Awards</div>
@@ -782,7 +842,7 @@
     </div>
 
     <!-- ── Education ── -->
-    <div class="section-title" id="education">Education</div>
+    <h2 class="section-title" id="education" tabindex="-1"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/></svg>Education</h2>
 
     <div class="misc-grid">
       <div class="misc-label">2019.03 – 2025.08</div>
@@ -790,7 +850,9 @@
         <strong>Ph.D. in Electrical &amp; Electronic Engineering</strong><br>
         Yonsei University, Seoul, Korea<br>
         GPA: 4.34 / 4.5<br>
-        Co-advisors: Prof. Kwanghoon Sohn (Yonsei University) and Prof. Ig-Jae Kim (KIST)
+        Co-advisors: Prof. Kwanghoon Sohn (Yonsei University) and Prof. Ig-Jae Kim (KIST)<br>
+        Labs: <a href="https://diml.yonsei.ac.kr/">Digital Image Media Lab (DIML)</a>, Yonsei University;<br>
+        <a href="https://vig.kist.re.kr/">Visual Intelligence Group (VIG)</a>, KIST
       </div>
 
       <div class="misc-label">2014.03 – 2016.02</div>
@@ -798,7 +860,8 @@
         <strong>M.S. in Mathematics</strong><br>
         Ewha Womans University, Seoul, Korea<br>
         GPA: 4.48 / 4.5<br>
-        Advisor: Prof. Jungho Yoon
+        Advisor: Prof. Jungho Yoon<br>
+        Lab: <a href="https://myr.ewha.ac.kr/matheng/research/prof-jungho-yoon.do">Applied Analysis and Data Approximation Lab</a>
       </div>
 
       <div class="misc-label">2010.03 – 2014.02</div>
